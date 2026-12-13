@@ -1,0 +1,2743 @@
+<!DOCTYPE html>
+<html lang="en" style="background-color: white;">
+
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Eiru Studio</title>
+</head>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.0/css/all.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css">
+<a target="_blank" href="https://icons8.com/icon/34301/unreal-engine"></a>
+
+
+
+<body>
+
+  
+<style>
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  --ink: #171923;
+  --muted: #667085;
+  --line: #e7e9ee;
+  --blue: #1768b5;
+  --teal: #43aeb5;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: #f7f8fa;
+  color: var(--ink);
+  font-family: Arial, Helvetica, sans-serif;
+  overflow-x: hidden;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.site-shell {
+  width: min(1280px, calc(100% - 48px));
+  margin: 0 auto;
+}
+
+/* NAVIGATION */
+
+.site-nav {
+  position: relative;
+  z-index: 10;
+  background: white;
+  border-bottom: 1px solid var(--line);
+}
+
+.nav-inner {
+  min-height: 62px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand img {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.brand-name {
+  display: block;
+  color: #4262b0;
+  font-size: 14px;
+  font-weight: 750;
+}
+
+.brand-meta {
+  display: block;
+  margin-top: 3px;
+  color: #777;
+  font-size: 10px;
+}
+
+.availability {
+  color: #348d68;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.nav-links a {
+  font-size: 11px;
+  color: #343943;
+  transition: color .2s;
+}
+
+.nav-links a:hover {
+  color: var(--blue);
+}
+
+.nav-links .contact-link {
+  background: #171923;
+  color: white;
+  padding: 10px 15px;
+  border-radius: 9px;
+}
+
+/* HERO */
+
+.panel-card {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  box-shadow: 0 2px 8px rgba(0,0,0,.02);
+}
+
+.intro-banner {
+  margin-top: 28px;
+  padding: 20px;
+  display: grid;
+  grid-template-columns: 1.12fr 1fr;
+  align-items: center;
+  gap: 20px;
+}
+
+.intro-title {
+  margin: 0 0 7px;
+  font-size: clamp(23px, 2.1vw, 32px);
+  line-height: 1.2;
+  letter-spacing: -1px;
+  font-weight: 800;
+}
+
+.intro-subtitle {
+  margin: 0;
+  font-size: 12px;
+  color: #555d68;
+}
+
+.transform {
+  color: #1768b5;
+  background: #bdeafa;
+  padding: 0 5px;
+  border-radius: 4px;
+}
+
+.ideas {
+  color: #43aeb5;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0,1fr));
+  gap: 9px;
+}
+
+.stat-card {
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: #fcfdff;
+}
+
+.stat-icon {
+  font-size: 15px;
+  color: #45678e;
+}
+
+.stat-value {
+  margin: 8px 0 2px;
+  color: #348f9b;
+  font-size: 13px;
+  font-weight: 750;
+}
+
+.stat-label {
+  margin: 0;
+  color: #6c727d;
+  font-size: 10px;
+}
+
+/* MAIN GRID */
+
+.main-grid {
+  display: grid;
+  grid-template-columns: 1.03fr 1fr;
+  gap: 16px;
+  margin-top: 16px;
+  margin-bottom: 30px;
+  align-items: stretch;
+}
+
+.left-column,
+.right-column {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+}
+
+.section-card {
+  padding: 17px;
+  min-width: 0;
+}
+
+.section-heading {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 750;
+}
+
+.eyebrow {
+  margin: 0 0 10px;
+  font-size: 12px;
+  font-weight: 750;
+}
+
+/* ABOUT */
+
+.about-layout {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) 188px;
+  gap: 17px;
+  align-items: center;
+}
+
+.about-title {
+  margin: 0 0 10px;
+  font-size: clamp(21px, 2vw, 27px);
+  line-height: 1.18;
+  letter-spacing: -.7px;
+  font-weight: 800;
+}
+
+.name-highlight {
+  background: #ffe66a;
+  padding: 1px 4px;
+}
+
+.about-description {
+  margin: 0;
+  color: #555d68;
+  font-size: 11.5px;
+  line-height: 1.65;
+}
+
+.profile-photo {
+  display: block;
+  width: 100%;
+  height: 240px;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 10px;
+  background: #edf0f4;
+}
+
+.things-title {
+  display: block;
+  margin: 12px 0 6px;
+  font-size: 11px;
+  font-weight: 750;
+}
+
+.tag-list,
+.skill-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tag-chip,
+.skill-tag {
+  padding: 5px 8px;
+  border: 1px solid #e8ebef;
+  border-radius: 6px;
+  color: #414955;
+  background: white;
+  font-size: 9.5px;
+}
+
+.social-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 13px;
+  margin-top: 13px;
+}
+
+.social-links a {
+  color: #4262b0;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+/* EXPERIENCE */
+
+.experience-list {
+  margin-top: 14px;
+  position: relative;
+}
+
+.experience-item {
+  position: relative;
+  padding: 0 0 15px 20px;
+}
+
+.experience-item:last-child {
+  padding-bottom: 0;
+}
+
+.experience-item::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 5px;
+  bottom: 0;
+  width: 1px;
+  background: #dce2e9;
+}
+
+.experience-item::after {
+  content: "";
+  position: absolute;
+  left: -2px;
+  top: 4px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #6b91bc;
+  border: 2px solid white;
+}
+
+.experience-role {
+  margin: 0 0 4px;
+  font-size: 12px;
+  font-weight: 750;
+}
+
+.experience-type {
+  margin: 0 0 5px;
+  color: #376a9d;
+  font-size: 10px;
+  font-weight: 650;
+}
+
+.experience-description {
+  margin: 0;
+  color: #626b77;
+  font-size: 10px;
+  line-height: 1.55;
+}
+
+/* SKILLS */
+
+.skill-group {
+  margin-top: 14px;
+}
+
+.skill-group-title {
+  margin: 0 0 7px;
+  font-size: 10.5px;
+  font-weight: 750;
+}
+
+/* FEATURED VIDEO WORKS */
+
+.video-heading-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.video-subtitle {
+  margin: 5px 0 0;
+  color: #777f89;
+  font-size: 10.5px;
+}
+
+.view-all {
+  flex-shrink: 0;
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  font-size: 9px;
+  color: #52647f;
+}
+
+.video-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0,1fr));
+  gap: 9px;
+  margin-top: 12px;
+}
+
+.video-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: white;
+  transition: transform .2s, box-shadow .2s;
+}
+
+.video-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 7px 18px rgba(0,0,0,.09);
+}
+
+/* IMAGE THUMBNAILS */
+
+.video-thumb {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: #e9edf2;
+}
+
+.video-thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform .3s ease;
+}
+
+.video-card:hover .video-thumb img {
+  transform: scale(1.05);
+}
+
+.play-button {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  padding-left: 3px;
+  transform: translate(-50%,-50%);
+  border-radius: 50%;
+  background: rgba(15,20,28,.72);
+  color: white;
+  font-size: 14px;
+  pointer-events: none;
+}
+
+.video-info {
+  padding: 8px;
+}
+
+.video-title {
+  margin: 0 0 3px;
+  font-size: 10px;
+  line-height: 1.35;
+  font-weight: 750;
+}
+
+.video-category {
+  margin: 0;
+  color: #7b828d;
+  font-size: 9px;
+}
+
+/* FOOTER */
+
+.site-footer {
+  padding: 0 0 20px;
+  color: #8a919c;
+  text-align: center;
+  font-size: 10px;
+}
+
+/* DESKTOP ONE-SCREEN LAYOUT */
+
+@media (min-width: 901px) {
+  html,
+  body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+  }
+
+  body {
+    height: 100dvh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .site-nav {
+    flex: 0 0 auto;
+  }
+
+  .nav-inner {
+    min-height: 58px;
+  }
+
+  main.site-shell {
+    flex: 1 1 auto;
+    height: auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .intro-banner {
+    flex: 0 0 108px;
+    min-height: 108px;
+    margin-top: 14px;
+    padding: 12px 18px;
+  }
+
+  .intro-title {
+    font-size: clamp(20px, 1.8vw, 28px);
+  }
+
+  .stat-card {
+    padding: 8px 10px;
+  }
+
+  .main-grid {
+    flex: 1 1 0;
+    height: 0;
+    min-height: 0;
+    margin-top: 12px;
+    margin-bottom: 7px;
+    gap: 14px;
+  }
+
+  .left-column,
+  .right-column {
+    height: 100%;
+    min-height: 0;
+    gap: 12px;
+  }
+
+  .left-column {
+    grid-template-rows: minmax(0, 1.12fr) minmax(0, .88fr);
+  }
+
+  .right-column {
+    grid-template-rows: minmax(0, .72fr) minmax(0, 1fr);
+  }
+
+  .section-card {
+    min-height: 0;
+    padding: 13px;
+    overflow: hidden;
+  }
+
+  .about-layout {
+    height: 100%;
+    min-height: 0;
+    grid-template-columns: minmax(0,1fr) minmax(130px,31%);
+    gap: 12px;
+  }
+
+  .about-layout > div {
+    min-width: 0;
+    min-height: 0;
+  }
+
+  .about-title {
+    font-size: clamp(18px, 1.7vw, 23px);
+    margin-bottom: 6px;
+  }
+
+  .about-description {
+    font-size: 10px;
+    line-height: 1.45;
+  }
+
+  .things-title {
+    margin-top: 7px;
+    margin-bottom: 4px;
+    font-size: 9px;
+  }
+
+  .tag-list {
+    gap: 4px;
+  }
+
+  .tag-chip {
+    padding: 3px 5px;
+    font-size: 8px;
+  }
+
+  .social-links {
+    gap: 9px;
+    margin-top: 8px;
+  }
+
+  .social-links a {
+    font-size: 8px;
+  }
+
+  .profile-photo {
+    height: 100%;
+    min-height: 0;
+  }
+
+  .experience-list {
+    margin-top: 9px;
+  }
+
+  .experience-item {
+    padding-bottom: 9px;
+  }
+
+  .experience-role {
+    font-size: 10px;
+  }
+
+  .experience-type,
+  .experience-description {
+    font-size: 8.5px;
+    line-height: 1.4;
+  }
+
+  .section-heading {
+    font-size: 15px;
+  }
+
+  .skill-group {
+    margin-top: 8px;
+  }
+
+  .skill-group-title {
+    font-size: 9px;
+    margin-bottom: 5px;
+  }
+
+  .skill-tags {
+    gap: 4px;
+  }
+
+  .skill-tag {
+    padding: 4px 6px;
+    font-size: 8px;
+  }
+
+  /* IMPORTANT: Video panel must be flex container */
+  #videos {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+
+  .video-heading-row {
+    flex: 0 0 auto;
+  }
+
+  .video-subtitle {
+    font-size: 9px;
+  }
+
+  .video-grid {
+    flex: 1 1 0;
+    height: 0;
+    min-height: 0;
+    grid-template-columns: repeat(3, minmax(0,1fr));
+    gap: 8px;
+    margin-top: 8px;
+  }
+
+  .video-card {
+    height: 100%;
+    min-height: 0;
+  }
+
+  .video-thumb {
+    flex: 1 1 auto;
+    min-height: 0;
+    aspect-ratio: auto;
+  }
+
+  .video-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .video-info {
+    flex: 0 0 auto;
+    padding: 5px 6px;
+  }
+
+  .video-title {
+    font-size: 9px;
+  }
+
+  .video-category {
+    font-size: 8px;
+  }
+
+  .play-button {
+    width: 32px;
+    height: 32px;
+    font-size: 12px;
+  }
+
+  .site-footer {
+    flex: 0 0 17px;
+    padding: 0 0 4px;
+    font-size: 8px;
+  }
+}
+
+/* TABLET */
+
+@media (max-width: 900px) {
+  .intro-banner {
+    grid-template-columns: 1fr;
+  }
+
+  .main-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .about-layout {
+    grid-template-columns: minmax(0,1fr) 200px;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+  .site-shell {
+    width: calc(100% - 24px);
+  }
+
+  .nav-inner {
+    min-height: 58px;
+  }
+
+  .nav-links {
+    gap: 10px;
+  }
+
+  .nav-links a:not(.contact-link) {
+    display: none;
+  }
+
+  .intro-banner {
+    margin-top: 15px;
+    padding: 15px;
+  }
+
+  .intro-title {
+    font-size: 24px;
+  }
+
+  .stats-grid {
+    grid-template-columns: repeat(2, minmax(0,1fr));
+  }
+
+  .main-grid {
+    margin-top: 12px;
+    gap: 12px;
+  }
+
+  .section-card {
+    padding: 14px;
+  }
+
+  .about-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .profile-photo {
+    grid-row: 1;
+    height: 220px;
+  }
+
+  .about-title {
+    font-size: 24px;
+  }
+
+  .video-grid {
+    gap: 7px;
+  }
+}
+
+@media (max-width: 360px) {
+  .video-grid {
+    grid-template-columns: repeat(2, minmax(0,1fr));
+  }
+
+  .video-card:last-child {
+    display: none;
+  }
+}
+
+/* SHORT DESKTOP */
+
+@media (min-width: 901px) and (max-height: 699px) {
+  html,
+  body {
+    height: auto;
+    min-height: 100%;
+    overflow-y: auto;
+  }
+
+  body {
+    display: block;
+  }
+
+  main.site-shell {
+    height: auto;
+    display: block;
+    overflow: visible;
+  }
+
+  .main-grid {
+    height: auto;
+  }
+}
+</style>
+
+<!-- NAVBAR -->
+
+<header class="site-nav">
+  <div class="site-shell nav-inner">
+
+    <a class="brand" href="#home">
+      <img src="./img/profile.jpg" alt="Profile">
+
+      <span>
+        <span class="brand-name">Eiru Studio</span>
+        <span class="brand-meta">
+          Naic, Cavite ·
+          <span class="availability">● Available for Work</span>
+        </span>
+      </span>
+    </a>
+
+    <nav class="nav-links">
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills &amp; Stack</a>
+      <a href="#videos">Video Projects</a>
+      <a class="contact-link" href="#contact">Let's Talk</a>
+    </nav>
+
+  </div>
+</header>
+
+<main class="site-shell" id="home">
+
+  <!-- HERO -->
+
+  <section class="intro-banner panel-card">
+
+    <div>
+      <h1 class="intro-title">
+        Let's <span class="transform">transform</span>
+        your <span class="ideas">ideas</span> into reality.
+      </h1>
+
+      <p class="intro-subtitle">
+        A 26-year old Frontend Developer based in Calabarzon, Philippines.
+      </p>
+    </div>
+
+    <div class="stats-grid">
+
+      <div class="stat-card">
+        <p class="stat-value">20+ Projects</p>
+        <p class="stat-label">Personal Projects</p>
+      </div>
+
+      <div class="stat-card">
+        <p class="stat-value">Web Design</p>
+        <p class="stat-label">Development Focus</p>
+      </div>
+
+      <div class="stat-card">
+        <p class="stat-value">Freelance</p>
+        <p class="stat-label">Creative Projects</p>
+      </div>
+
+      <div class="stat-card">
+        <p class="stat-value">Video Works</p>
+        <p class="stat-label">YouTube &amp; Production</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CONTENT -->
+
+  <div class="main-grid">
+
+    <!-- LEFT -->
+
+    <div class="left-column">
+
+      <section class="panel-card section-card" id="about">
+
+        <div class="about-layout">
+
+          <div>
+
+            <p class="eyebrow">About Me</p>
+
+            <h2 class="about-title">
+              Hello... I'm
+              <span class="name-highlight">Eiru Sejam</span>,
+              a Developer based in Philippines.
+            </h2>
+
+            <p class="about-description">
+              I'm a Web Developer with a background in Videography,
+              Video Editing, and Drone Piloting. I also create travel
+              vlogs and real estate video projects.
+            </p>
+
+            <span class="things-title">Things I Do:</span>
+
+            <div class="tag-list">
+              <span class="tag-chip">Graphic Design</span>
+              <span class="tag-chip">Programming</span>
+              <span class="tag-chip">Troubleshooting</span>
+              <span class="tag-chip">Video Editing</span>
+              <span class="tag-chip">Videography</span>
+              <span class="tag-chip">Drone Piloting</span>
+            </div>
+
+            <div class="social-links" id="contact">
+              <a href="#" target="_blank">◉ GitHub</a>
+              <a href="#" target="_blank">▶ YouTube</a>
+              <a href="#" target="_blank">▣ LinkedIn</a>
+              <a href="mailto:your-email@example.com">✉ Email</a>
+            </div>
+
+          </div>
+
+          <img
+            class="profile-photo"
+            src="./img/841084900_122149722285086384_1218841461545966312_n.jpg"
+            alt="Profile photo">
+
+        </div>
+      </section>
+
+      <!-- EXPERIENCE -->
+
+      <section class="panel-card section-card" id="experience">
+
+        <h2 class="section-heading">Work Experience</h2>
+
+        <div class="experience-list">
+
+          <article class="experience-item">
+            <h3 class="experience-role">
+              Freelance Videography &amp; Video Editing
+            </h3>
+
+            <p class="experience-type">Freelance Projects</p>
+
+            <p class="experience-description">
+              Created promotional videos, real estate property tours,
+              event highlights, and social media content.
+            </p>
+          </article>
+
+          <article class="experience-item">
+            <h3 class="experience-role">
+              Office-based Work Experience
+            </h3>
+
+            <p class="experience-type">Marketing / IT Support</p>
+
+            <p class="experience-description">
+              Assisted with content production, video editing,
+              marketing activities, and basic technical support.
+            </p>
+          </article>
+
+        </div>
+      </section>
+
+    </div>
+
+    <!-- RIGHT -->
+
+    <div class="right-column">
+
+      <!-- SKILLS -->
+
+      <section class="panel-card section-card" id="skills">
+
+        <h2 class="section-heading">
+          Skills &amp; Software Stack
+        </h2>
+
+        <div class="skill-group">
+
+          <p class="skill-group-title">
+            Development Technical
+          </p>
+
+          <div class="skill-tags">
+            <span class="skill-tag">JavaScript</span>
+            <span class="skill-tag">Bulma CSS</span>
+            <span class="skill-tag">Bootstrap</span>
+            <span class="skill-tag">HTML</span>
+            <span class="skill-tag">CSS</span>
+            <span class="skill-tag">GitHub</span>
+            <span class="skill-tag">Java</span>
+            <span class="skill-tag">Python</span>
+            <span class="skill-tag">WordPress</span>
+          </div>
+
+        </div>
+
+        <div class="skill-group">
+
+          <p class="skill-group-title">
+            Creative &amp; Production
+          </p>
+
+          <div class="skill-tags">
+            <span class="skill-tag">Videography</span>
+            <span class="skill-tag">Video Editing</span>
+            <span class="skill-tag">Drone Piloting</span>
+          </div>
+
+        </div>
+
+      </section>
+
+      <!-- FEATURED WORKS -->
+
+      <section class="panel-card section-card" id="videos">
+
+        <div class="video-heading-row">
+
+          <div>
+            <h2 class="section-heading">
+              Featured Video Works
+            </h2>
+
+
+          </div>
+
+          <a class="view-all" href="#">View All</a>
+
+        </div>
+
+        <div class="video-grid">
+
+          <!-- IMAGE 1 -->
+
+          <a class="video-card" href="#" target="_blank">
+
+            <div class="video-thumb">
+              <img
+                src="./img/p3.jpg"
+                alt="Travel Vlog">
+              <span class="play-button">▶</span>
+            </div>
+
+            <div class="video-info">
+              <h3 class="video-title">Travel Vlog</h3>
+              <p class="video-category">Travel &amp; Drone</p>
+            </div>
+
+          </a>
+
+          <!-- IMAGE 2 -->
+
+          <a class="video-card" href="#" target="_blank">
+
+            <div class="video-thumb">
+              <img
+                src="./img/p2.jpg"
+                alt="Event Highlights">
+              <span class="play-button">▶</span>
+            </div>
+
+            <div class="video-info">
+              <h3 class="video-title">Event Highlights</h3>
+              <p class="video-category">Video Production</p>
+            </div>
+
+          </a>
+
+          <!-- IMAGE 3 -->
+
+          <a class="video-card" href="#" target="_blank">
+
+            <div class="video-thumb">
+              <img
+                src="./img/p1.jpg"
+                alt="Property Tour">
+              <span class="play-button">▶</span>
+            </div>
+
+            <div class="video-info">
+              <h3 class="video-title">Property Tour</h3>
+              <p class="video-category">Real Estate Video</p>
+            </div>
+
+          </a>
+
+        </div>
+
+      </section>
+
+    </div>
+
+  </div>
+
+</main>
+
+
+
+
+
+
+
+
+
+<!--New section figma design-->
+<section style="margin-top: -40px;" class="figma-slider-section">
+  <div class="slider-wrapper">
+
+    <div class="slider-stage" id="sliderStage">
+
+      <div class="slider-viewport" id="sliderViewport">
+
+        <div class="slider-track" id="sliderTrack">
+
+          <div class="slide-card">
+            <video src="./vid/ycvid.mp4" autoplay muted loop playsinline></video>
+          </div>
+
+          <div class="slide-card">
+            <video src="./vid/realestate.mp4" autoplay muted loop playsinline></video>
+          </div>
+
+          <div class="slide-card">
+            <video src="./vid/magic.mp4" autoplay muted loop playsinline></video>
+          </div>
+
+          <div class="slide-card">
+            <video src="./vid/dji1st.mp4" autoplay muted loop playsinline></video>
+          </div>
+
+          <div class="slide-card">
+            <video src="./vid/sovihal.mp4" autoplay muted loop playsinline></video>
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <!-- WELCOME OVERLAY -->
+
+      <div class="slide-overlay" id="slideOverlay">
+
+        <h2 class="slide-overlay-title">
+          Welcome To My Portfolio<br>
+          Ready for immediate Hire
+        </h2>
+
+        <div class="overlay-buttons-row">
+
+          <button class="slider-btn-watch" id="toggleBtn">
+            WATCH VIDEO
+          </button>
+
+        </div>
+
+      </div>
+
+
+      <!-- SHOW INFO BUTTON -->
+
+      <button class="show-info-btn" id="showInfoBtn">
+        SHOW INFO
+      </button>
+
+    </div>
+
+  </div>
+</section>
+<style>
+
+/* =========================
+   MAIN SECTION
+========================= */
+
+.figma-slider-section {
+  font-family: sans-serif;
+  background: #ffffff;
+}
+
+.slider-wrapper {
+  padding: 60px 20px 55px;
+  text-align: center;
+}
+
+.slider-stage {
+  position: relative;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto 28px;
+}
+
+
+/* =========================
+   SLIDER
+========================= */
+
+.slider-viewport {
+  position: relative;
+  width: 100%;
+  height: 400px;
+
+  overflow-x: auto;
+  overflow-y: hidden;
+
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+
+  scrollbar-width: none;
+  cursor: grab;
+}
+
+.slider-viewport::-webkit-scrollbar {
+  display: none;
+}
+
+.slider-viewport.is-dragging {
+  cursor: grabbing;
+  scroll-snap-type: none;
+}
+
+
+/* =========================
+   TRACK
+========================= */
+
+.slider-track {
+  display: flex;
+  align-items: center;
+
+  gap: 10px;
+
+  height: 100%;
+  width: max-content;
+}
+
+
+/* =========================
+   SLIDE CARD
+========================= */
+
+.slide-card {
+  position: relative;
+
+  width: 195px;
+  height: 365px;
+
+  border-radius: 10px;
+  overflow: hidden;
+
+  flex-shrink: 0;
+
+  opacity: 0.6;
+
+  scroll-snap-align: center;
+
+  transition:
+    width 0.4s cubic-bezier(.22, 1, .36, 1),
+    height 0.4s cubic-bezier(.22, 1, .36, 1),
+    opacity 0.4s ease;
+
+  box-shadow:
+    0 12px 36px rgba(0, 0, 0, 0.1);
+
+  pointer-events: none;
+}
+
+
+/* =========================
+   VIDEO
+========================= */
+
+.slide-card video {
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+  object-position: center center;
+
+  display: block;
+
+  transform: none !important;
+  transition: none !important;
+
+  user-select: none;
+  -webkit-user-drag: none;
+
+  background: #000;
+}
+
+
+/* =========================
+   CENTER CARD
+========================= */
+
+.slide-card.is-center {
+  opacity: 1;
+
+  width: 290px;
+  height: 400px;
+
+  z-index: 1;
+}
+
+
+/* =========================
+   WELCOME OVERLAY
+========================= */
+
+.slide-overlay {
+  position: absolute;
+
+  top: 50%;
+  left: 50%;
+
+  transform:
+    translate(-50%, -50%)
+    scale(1);
+
+  background: #ffffff;
+
+  padding: 28px 32px;
+
+  border-radius: 10px;
+
+  width: 500px;
+
+  max-width: 85%;
+
+  box-shadow:
+    0 14px 50px rgba(0, 0, 0, 0.15);
+
+  text-align: left;
+
+  z-index: 2;
+
+  pointer-events: none;
+
+  opacity: 1;
+  visibility: visible;
+
+  filter: blur(0);
+
+  transition:
+    opacity 0.55s ease,
+    transform 0.55s cubic-bezier(.16, 1, .3, 1),
+    filter 0.55s ease,
+    visibility 0s linear 0s;
+}
+
+
+/* =========================
+   WELCOME - HIDE
+========================= */
+
+.slide-overlay.is-hidden {
+  opacity: 0;
+
+  transform:
+    translate(-50%, -50%)
+    translateY(18px)
+    scale(0.88);
+
+  filter: blur(5px);
+
+  visibility: hidden;
+
+  transition:
+    opacity 0.4s ease,
+    transform 0.4s cubic-bezier(.4, 0, .2, 1),
+    filter 0.4s ease,
+    visibility 0s linear 0.4s;
+}
+
+
+/* =========================
+   TITLE
+========================= */
+
+.slide-overlay-title {
+  font-size: 31px;
+
+  font-weight: 700;
+
+  color: #1a1a1a;
+
+  line-height: 1.3;
+
+  margin: 0 0 18px 0;
+}
+
+
+/* =========================
+   BUTTON ROW
+========================= */
+
+.overlay-buttons-row {
+  display: flex;
+
+  align-items: center;
+
+  gap: 10px;
+}
+
+
+/* =========================
+   WATCH VIDEO
+========================= */
+
+.slider-btn-watch {
+  height: 42px;
+
+  padding: 0 17px;
+
+  border-radius: 999px;
+
+  border: 1px solid #dddddd;
+
+  background: #ffffff;
+
+  color: #1a1a1a;
+
+  font-size: 11px;
+
+  font-weight: 700;
+
+  letter-spacing: 0.7px;
+
+  cursor: pointer;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  pointer-events: auto;
+
+  transition:
+    background 0.3s ease,
+    color 0.3s ease,
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.slider-btn-watch:hover {
+  background: #1a1a1a;
+
+  color: #ffffff;
+
+  transform: translateY(-2px);
+
+  box-shadow:
+    0 6px 18px rgba(0, 0, 0, 0.15);
+}
+
+
+/* =========================
+   SHOW INFO
+========================= */
+
+.show-info-btn {
+  position: absolute;
+
+  top: calc(100% - 8px);
+
+  right: 0;
+
+  height: 38px;
+
+  padding: 0 18px;
+
+  border-radius: 999px;
+
+  border: 1px solid #dddddd;
+
+  background: #ffffff;
+
+  color: #1a1a1a;
+
+  font-size: 11px;
+
+  font-weight: 700;
+
+  letter-spacing: 0.7px;
+
+  cursor: pointer;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  z-index: 5;
+
+  opacity: 0;
+
+  visibility: hidden;
+
+  pointer-events: none;
+
+  transform:
+    translateY(12px)
+    scale(0.9);
+
+  box-shadow:
+    0 5px 18px rgba(0, 0, 0, 0.08);
+
+  transition:
+    opacity 0.45s ease,
+    visibility 0s linear 0.45s,
+    transform 0.5s cubic-bezier(.16, 1, .3, 1),
+    background 0.3s ease,
+    color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+
+/* =========================
+   SHOW INFO APPEARS
+========================= */
+
+.show-info-btn.is-visible {
+  opacity: 1;
+
+  visibility: visible;
+
+  pointer-events: auto;
+
+  transform:
+    translateY(0)
+    scale(1);
+
+  transition:
+    opacity 0.45s ease,
+    visibility 0s linear 0s,
+    transform 0.5s cubic-bezier(.16, 1, .3, 1),
+    background 0.3s ease,
+    color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.show-info-btn:hover {
+  background: #1a1a1a;
+
+  color: #ffffff;
+
+  transform:
+    translateY(-2px)
+    scale(1.02);
+
+  box-shadow:
+    0 8px 22px rgba(0, 0, 0, 0.15);
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media screen and (max-width: 768px) {
+
+  .slider-viewport {
+    height: 285px;
+  }
+
+  .slider-track {
+    gap: 6px;
+  }
+
+  .slide-card {
+    width: 112px;
+    height: 212px;
+  }
+
+  .slide-card.is-center {
+    width: 166px;
+    height: 250px;
+  }
+
+  .slide-overlay {
+    width: 285px;
+
+    padding: 19px 20px;
+  }
+
+  .slide-overlay-title {
+    font-size: 19px;
+  }
+
+  .slider-btn-watch {
+    height: 39px;
+
+    padding: 0 14px;
+
+    font-size: 10px;
+  }
+
+  .show-info-btn {
+    top: calc(100% - 6px);
+
+    right: 12px;
+
+    height: 34px;
+
+    padding: 0 15px;
+
+    font-size: 10px;
+  }
+
+}
+
+
+/* =========================
+   SMALL MOBILE
+========================= */
+
+@media screen and (max-width: 480px) {
+
+  .slider-wrapper {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+
+  .slider-viewport {
+    height: 270px;
+  }
+
+  .slider-track {
+    gap: 6px;
+  }
+
+  .slide-card {
+    width: 100px;
+    height: 190px;
+  }
+
+  .slide-card.is-center {
+    width: 150px;
+    height: 230px;
+  }
+
+  .slide-overlay {
+    width: 260px;
+    max-width: 90%;
+
+    padding: 17px 18px;
+  }
+
+  .slide-overlay-title {
+    font-size: 17px;
+  }
+
+}
+
+
+/* =========================
+   VERY SMALL SCREEN
+========================= */
+
+@media screen and (max-width: 360px) {
+
+  .slider-viewport {
+    height: 250px;
+  }
+
+  .slider-track {
+    gap: 5px;
+  }
+
+  .slide-card {
+    width: 88px;
+    height: 170px;
+  }
+
+  .slide-card.is-center {
+    width: 135px;
+    height: 215px;
+  }
+
+  .slide-overlay {
+    width: 235px;
+  }
+
+  .slide-overlay-title {
+    font-size: 16px;
+  }
+
+}
+
+</style>
+<script>
+
+(function () {
+
+  const viewport =
+    document.getElementById('sliderViewport');
+
+  const track =
+    document.getElementById('sliderTrack');
+
+  const cards =
+    Array.from(track.children);
+
+  const videos =
+    Array.from(track.querySelectorAll('video'));
+
+  const toggleBtn =
+    document.getElementById('toggleBtn');
+
+  const overlay =
+    document.getElementById('slideOverlay');
+
+  const showInfoBtn =
+    document.getElementById('showInfoBtn');
+
+
+  /* =========================
+     AUTOPLAY ALL VIDEOS
+  ========================= */
+
+  function playAllVideos() {
+
+    videos.forEach((v) => {
+
+      const p = v.play();
+
+      if (p !== undefined) {
+
+        p.catch(() => {
+          /* autoplay blocked until user interacts, ignore */
+        });
+
+      }
+
+    });
+
+  }
+
+
+  /* =========================
+     PADDING
+  ========================= */
+
+  function updatePadding() {
+
+    const cardWidth =
+      cards[0].getBoundingClientRect().width;
+
+    const pad =
+      Math.max(
+        0,
+        (viewport.clientWidth - cardWidth) / 2
+      );
+
+    track.style.paddingLeft =
+      pad + 'px';
+
+    track.style.paddingRight =
+      pad + 'px';
+
+  }
+
+
+  /* =========================
+     CENTER CARD
+  ========================= */
+
+  function updateCenterCard() {
+
+    const viewportCenter =
+      viewport.getBoundingClientRect().left +
+      viewport.clientWidth / 2;
+
+    let closest = null;
+
+    let closestDist = Infinity;
+
+
+    cards.forEach((card) => {
+
+      const rect =
+        card.getBoundingClientRect();
+
+      const cardCenter =
+        rect.left +
+        rect.width / 2;
+
+      const dist =
+        Math.abs(
+          cardCenter -
+          viewportCenter
+        );
+
+
+      if (dist < closestDist) {
+
+        closestDist = dist;
+
+        closest = card;
+
+      }
+
+    });
+
+
+    cards.forEach((card) => {
+
+      card.classList.toggle(
+        'is-center',
+        card === closest
+      );
+
+    });
+
+  }
+
+
+  /* =========================
+     SCROLL
+  ========================= */
+
+  let rafId = null;
+
+  viewport.addEventListener(
+    'scroll',
+    () => {
+
+      if (rafId) {
+        cancelAnimationFrame(rafId);
+      }
+
+      rafId =
+        requestAnimationFrame(
+          updateCenterCard
+        );
+
+    }
+  );
+
+
+  /* =========================
+     SCROLL TO CARD
+  ========================= */
+
+  function scrollToCard(card) {
+
+    const target =
+      card.offsetLeft +
+      card.offsetWidth / 2 -
+      viewport.clientWidth / 2;
+
+    viewport.scrollTo({
+
+      left: target,
+
+      behavior: 'smooth'
+
+    });
+
+  }
+
+
+  /* =========================
+     CURRENT CENTER
+  ========================= */
+
+  function currentCenterIndex() {
+
+    const viewportCenter =
+      viewport.getBoundingClientRect().left +
+      viewport.clientWidth / 2;
+
+    let closestIndex = 0;
+
+    let closestDist = Infinity;
+
+
+    cards.forEach((card, i) => {
+
+      const rect =
+        card.getBoundingClientRect();
+
+      const dist =
+        Math.abs(
+          rect.left +
+          rect.width / 2 -
+          viewportCenter
+        );
+
+
+      if (dist < closestDist) {
+
+        closestDist = dist;
+
+        closestIndex = i;
+
+      }
+
+    });
+
+
+    return closestIndex;
+
+  }
+
+
+  /* =========================
+     WATCH VIDEO
+  ========================= */
+
+  toggleBtn.addEventListener(
+    'click',
+    () => {
+
+      overlay.classList.add(
+        'is-hidden'
+      );
+
+
+      setTimeout(() => {
+
+        showInfoBtn.classList.add(
+          'is-visible'
+        );
+
+      }, 280);
+
+    }
+  );
+
+
+  /* =========================
+     SHOW INFO
+  ========================= */
+
+  showInfoBtn.addEventListener(
+    'click',
+    () => {
+
+      showInfoBtn.classList.remove(
+        'is-visible'
+      );
+
+
+      setTimeout(() => {
+
+        overlay.classList.remove(
+          'is-hidden'
+        );
+
+      }, 180);
+
+    }
+  );
+
+
+  /* =========================
+     DRAG
+  ========================= */
+
+  let isDown = false;
+
+  let startX = 0;
+
+  let startScrollLeft = 0;
+
+
+  viewport.addEventListener(
+    'mousedown',
+    (e) => {
+
+      isDown = true;
+
+      viewport.classList.add(
+        'is-dragging'
+      );
+
+      startX =
+        e.clientX;
+
+      startScrollLeft =
+        viewport.scrollLeft;
+
+    }
+  );
+
+
+  window.addEventListener(
+    'mousemove',
+    (e) => {
+
+      if (!isDown) return;
+
+      e.preventDefault();
+
+      viewport.scrollLeft =
+        startScrollLeft -
+        (e.clientX - startX);
+
+    }
+  );
+
+
+  window.addEventListener(
+    'mouseup',
+    () => {
+
+      if (!isDown) return;
+
+      isDown = false;
+
+      viewport.classList.remove(
+        'is-dragging'
+      );
+
+
+      const i =
+        currentCenterIndex();
+
+
+      scrollToCard(
+        cards[i]
+      );
+
+    }
+  );
+
+
+  /* =========================
+     RESIZE
+  ========================= */
+
+  window.addEventListener(
+    'resize',
+    () => {
+
+      updatePadding();
+
+      scrollToCard(
+        cards[
+          currentCenterIndex()
+        ]
+      );
+
+    }
+  );
+
+
+  /* =========================
+     RESUME AUTOPLAY ON RETURN
+  ========================= */
+
+  document.addEventListener(
+    'visibilitychange',
+    () => {
+
+      if (!document.hidden) {
+
+        playAllVideos();
+
+      }
+
+    }
+  );
+
+
+  /* =========================
+     INITIALIZE
+  ========================= */
+
+  updatePadding();
+
+
+  requestAnimationFrame(
+    () => {
+
+      scrollToCard(
+        cards[2]
+      );
+
+      updateCenterCard();
+
+      playAllVideos();
+
+    }
+  );
+
+})();
+
+</script>
+<!--End of Figma slider-->
+
+
+
+
+<!-- Colored Text Section -->
+<section style="margin-top: -65px;" class="hero responsive-hero-section">
+  <div class="hero-body">
+    <div class="container">
+      <h1 class="title responsive-hero-title">
+        Creating <span class="hl hl-blue">Cinematic</span> videos
+        that turn <span class="hl hl-pink">Simple</span> ideas into <span class="hl hl-lime">powerful</span>
+        <span class="hl hl-lime">Visuals</span>
+      </h1>
+    </div>
+  </div>
+</section>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@800&display=swap" rel="stylesheet">
+<style>
+  .responsive-hero-section {
+    background-color: #ffffff;
+
+    /* Mas maliit na overall spacing */
+    padding: clamp(10px, 2vw, 25px) clamp(12px, 3vw, 30px);
+   }
+ 
+  /* Override Bulma's default hero-body spacing */
+   .responsive-hero-section .hero-body {
+    padding-top: clamp(6px, 1.5vw, 16px);
+    padding-bottom: clamp(6px, 1.5vw, 16px);
+   }
+
+   .responsive-hero-title {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 800;
+    font-size: clamp(18px, 4vw, 44px);
+    line-height: 1.25;
+    color: #000000;
+    max-width: 900px;
+    margin: 0 auto;
+    word-wrap: break-word;
+   }
+
+   .hl {
+    padding: clamp(1px, 0.2vw, 1.5px) clamp(4px, 1vw, 7px);
+    display: inline-block;
+   }
+
+   .hl-blue {
+    background-color: #1a0dd9;
+    color: #ffffff;
+   }
+
+   .hl-pink {
+    background-color: #e5487e;
+    color: #ffffff;
+   }
+
+  .hl-lime {
+    background-color: #d4f42d;
+    color: #000000;
+  }
+</style>
+
+
+
+
+
+  <!--1st new section Portfolio-->
+<section class="featured-artist-section">
+  <div class="container">
+    <div class="featured-flex-row">
+
+      <!-- LEFT — LARGE FEATURED IMAGE -->
+      <div class="featured-col featured-col-image">
+        <div class="featured-image-wrapper">
+          <img src="./img/yc1.jpg" alt="Featured Artist">
+        </div>
+      </div>
+
+      <!-- RIGHT — TEXT + THUMBNAIL GRID -->
+      <div class="featured-col featured-col-text">
+        <div class="featured-text-inner">
+          <p class="featured-label">FEATURED WORK</p>
+          <h2 class="featured-title">DCTC SILANG YOUTH CAMP</h2>
+
+          <div class="featured-buttons-row">
+            <button class="btn-pill btn-follow">Freelance</button>
+            <button class="btn-pill btn-view-profile">Videography</button>
+          </div>
+
+          <div class="thumbnail-row">
+            <div class="thumbnail-item">
+              <img src="./img/yc2.jpg" alt="">
+            </div>
+            <div class="thumbnail-item">
+              <img src="./img/yc0.jpg" alt="">
+            </div>
+            <div class="thumbnail-item">
+              <img src="./img/yc3.jpg" alt="">
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+<style>
+  .featured-artist-section {
+    font-family: sans-serif;
+    background-color: #ffffff;
+    padding: clamp(24px, 4vw, 48px) clamp(16px, 3vw, 40px);
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* FLEX ROW — explicit small gap, no hidden Bulma padding */
+  .featured-flex-row {
+    display: flex;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .featured-col-image {
+    flex: 0 0 32%;
+  }
+
+  .featured-col-text {
+    flex: 1;
+    min-width: 0;
+  }
+
+  /* LEFT IMAGE — stretches to match the height of the right column */
+  .featured-image-wrapper {
+    width: 100%;
+    height: 100%;
+    border-radius: 6px;
+    overflow: hidden;
+  }
+
+  .featured-image-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  /* RIGHT CONTENT */
+  .featured-text-inner {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .featured-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.2px;
+    color: #6b6b6b;
+    margin: 0 0 8px 0;
+  }
+
+  .featured-title {
+    font-weight: 900;
+    font-size: clamp(20px, 2.6vw, 30px);
+    line-height: 1.15;
+    color: #1a1a1a;
+    margin: 0 0 18px 0;
+    letter-spacing: -0.3px;
+  }
+
+  .featured-buttons-row {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+  }
+
+  .btn-pill {
+    font-family: sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    padding: 9px 18px;
+    border-radius: 999px;
+    border: none;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .btn-follow {
+    background-color: #1a1a1a;
+    color: #ffffff;
+  }
+
+  .btn-view-profile {
+    background-color: #1a1a1a;
+    color: #ffffff;
+  }
+
+  .arrow {
+    font-size: 12px;
+  }
+
+  /* THUMBNAIL ROW */
+  .thumbnail-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+
+  .thumbnail-item {
+    border-radius: 6px;
+    overflow: hidden;
+    aspect-ratio: 1 / 1;
+  }
+
+  .thumbnail-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  /* MOBILE */
+  @media screen and (max-width: 768px) {
+    .featured-flex-row {
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .featured-col-image {
+      flex: 0 0 auto;
+    }
+
+    .featured-image-wrapper {
+      height: auto;
+      aspect-ratio: 1 / 1;
+      max-width: 220px;
+    }
+
+    .featured-title {
+      font-size: 19px;
+    }
+
+    .thumbnail-row {
+      gap: 8px;
+    }
+
+    .featured-buttons-row {
+      gap: 6px;
+    }
+
+    .btn-pill {
+      padding: 8px 14px;
+      font-size: 10px;
+    }
+  }
+</style>
+
+
+
+
+<!--2nd new section portfolio-->
+<section class="artist-spotlight-section">
+  <div class="container">
+
+    <div class="spotlight-header">
+      <div class="spotlight-header-text">
+        <p class="spotlight-label">BUSINESS ADVERTISEMENT</p>
+        <h2 class="spotlight-title">Sovihalya Lounge & Cafe</h2>
+      </div>
+    </div>
+
+    <div class="artist-grid">
+
+      <div class="artist-card">
+        <div class="artist-image">
+          <img src="./img/sov1.jpg" alt="">
+        </div>
+      </div>
+
+      <div class="artist-card">
+        <div class="artist-image">
+          <img src="./img/sov2.jpg" alt="">
+        </div>
+      </div>
+
+      <div class="artist-card">
+        <div class="artist-image">
+          <img src="./img/sov5.jpg" alt="">
+        </div>
+      </div>
+
+      <div class="artist-card">
+        <div class="artist-image">
+          <img src="./img/sov4.jpg" alt="">
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+<style>
+  .artist-spotlight-section {
+    font-family: sans-serif;
+    background-color: #ffffff;
+    padding: clamp(24px, 3.5vw, 44px) clamp(16px, 4vw, 40px);
+  }
+
+  .spotlight-header {
+    margin-bottom: 22px;
+  }
+
+  .spotlight-label {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1.2px;
+    color: #8a8a8a;
+    margin: 0 0 5px 0;
+  }
+
+  .spotlight-title {
+    font-weight: 900;
+    font-size: clamp(20px, 2.6vw, 30px);
+    line-height: 1.1;
+    color: #1a1a1a;
+    margin: 0;
+    letter-spacing: -0.5px;
+  }
+
+  .artist-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+  }
+
+  .artist-card {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .artist-image {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    border-radius: 8px;
+    overflow: hidden;
+    margin-bottom: 10px;
+  }
+
+  .artist-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .artist-info {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .artist-avatar {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    object-fit: cover;
+    flex-shrink: 0;
+  }
+
+  .artist-name {
+    font-size: 13px;
+    font-weight: 700;
+    color: #1a1a1a;
+    margin: 0;
+  }
+
+  .artist-reviews {
+    font-size: 11px;
+    color: #8a8a8a;
+    margin: 0;
+  }
+
+  @media screen and (max-width: 1024px) {
+    .artist-grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+  }
+
+  @media screen and (max-width: 600px) {
+    .spotlight-title {
+      font-size: 21px;
+    }
+
+    .artist-grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .artist-image {
+      margin-bottom: 8px;
+    }
+
+    .artist-avatar {
+      width: 24px;
+      height: 24px;
+    }
+
+    .artist-name {
+      font-size: 12px;
+    }
+
+    .artist-reviews {
+      font-size: 10px;
+    }
+  }
+</style>
+
+
+
+
+<!--3rd New section-->
+<section class="na-artists-section">
+
+  <div class="na-artists-grid">
+
+    <!-- INTRO TEXT -->
+    <div class="na-artist-cell na-intro-cell">
+      <p class="na-eyebrow"></p>Recommended
+
+      <h2 class="na-heading-title">
+        VIDEO EDITING<br>VFX/AI
+      </h2>
+
+      <button class="button is-rounded is-dark na-cta-btn">
+        PORTFOLIO
+      </button>
+    </div>
+
+    <!-- IMAGE 1 -->
+    <div class="na-artist-cell">
+      <div class="na-artist-card">
+        <figure class="na-image na-image-square">
+          <img src="./img/pic1.jpg" alt="">
+        </figure>
+      </div>
+    </div>
+
+    <!-- IMAGE 2 -->
+    <div class="na-artist-cell">
+      <div class="na-artist-card">
+        <figure class="na-image na-image-square">
+          <img src="./img/pic2.jpg" alt="">
+        </figure>
+      </div>
+    </div>
+
+    <!-- IMAGE 3 -->
+    <div class="na-artist-cell">
+      <div class="na-artist-card">
+        <figure class="na-image na-image-square">
+          <img src="./img/pic3.jpg" alt="">
+        </figure>
+      </div>
+    </div>
+
+  </div>
+</section>
+<style>
+
+.na-artists-section {
+  position: relative;
+  overflow: hidden;
+  padding: 60px 20px;
+  font-family: sans-serif;
+  background-color: #ffffff;
+}
+
+.na-artists-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.na-artist-cell {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.na-intro-cell {
+  justify-content: center;
+}
+
+.na-eyebrow {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: #444;
+  margin: 0 0 6px;
+}
+
+.na-heading-title {
+  font-size: 2rem;
+  font-weight: 900;
+  line-height: 1.15;
+  letter-spacing: -0.5px;
+  color: #1a1a1a;
+  margin: 0 0 20px;
+}
+
+.na-cta-btn {
+  align-self: flex-start;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  padding-left: 20px;
+  padding-right: 20px;
+}
+
+.na-arrow {
+  font-style: normal;
+}
+
+.na-artist-card {
+  border-radius: 10px;
+  overflow: hidden;
+  background-color: #ffffff;
+  border: 1px solid #eeeeee;
+  height: 100%;
+  min-width: 0;
+}
+
+.na-image {
+  position: relative;
+  display: block;
+  margin: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.na-image-square {
+  aspect-ratio: 1 / 1;
+}
+
+.na-image img {
+  object-fit: cover;
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+}
+
+/* TABLET — already 2x2 */
+@media screen and (max-width: 1024px) {
+  .na-artists-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* MOBILE — now 2x2 din instead of 1 column */
+@media screen and (max-width: 600px) {
+  .na-artists-section {
+    padding: 40px 16px;
+  }
+
+  .na-artists-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .na-intro-cell {
+    grid-column: 1 / -1;
+  }
+
+  .na-heading-title {
+    font-size: 1.6rem;
+  }
+}
+
+</style>
+
+
+
+</body>
+
+<footer style="background-color: white; padding: 10px;" class="footer">
+  <div class="content has-text-centered">
+    <p style="color: rgb(188, 187, 187);">
+      <strong style="color: rgb(44, 44, 44);">Developed & Designed</strong> by <a style="font-weight: bolder;"
+        href="">Reu
+        James</a>.
+    </p>
+  </div>
+</footer>
+
+</html>
